@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Surprise ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="surprise-page">
+
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <main class="surprise-container">
+
+        <p class="surprise-label">JUST ONE LAST THING...</p>
+
+        <h1>My Sumi ❤️</h1>
+
+        <div class="surprise-heart">💗</div>
+
+        <h2>A Song From My Heart</h2>
+
+        <p class="surprise-intro">
+            Sumi, this time I wanted you to hear my heart
+            instead of just reading it.
+            This song is specially for you.
+        </p>
+
+        <div class="video-card">
+
+            <video
+                id="mySongVideo"
+                controls
+                playsinline
+                preload="metadata"
+            >
+                <source src="assets/sumi-song.mp4" type="video/mp4">
+                Your browser does not support this video.
+            </video>
+
+            <p class="video-caption">
+                Sung with love, just for you. ❤️
+            </p>
+
+        </div>
+
+        <div id="afterVideoMessage" class="after-video-message hidden">
+
+            <div class="surprise-heart">❤️</div>
+
+            <h2>My Dearest Sumi...</h2>
+
+            <p>
+                I may not sing perfectly, but every note
+                came straight from my heart.
+            </p>
+
+            <p>
+                I wish I could be beside you right now,
+                holding your hands and giving you the
+                tightest hug in the world.
+            </p>
+
+            <h2 class="hug-heading">
+                Can I Have One Hug? 🤗
+            </h2>
+
+            <p>
+                Happy New Year, My Sumi.
+                Thank you for being such a beautiful
+                part of my life.
+            </p>
+
+            <h1 class="love-message">I LOVE YOU ❤️</h1>
+
+            <p class="surprise-signature">
+                Forever yours,<br>
+                Nasim ❤️
+            </p>
+
+        </div>
+
+        <p class="surprise-footer">
+            Made with all my love, just for you.
+        </p>
+
+        <a href="index.html" class="surprise-btn">
+            Back to Our Memories ❤️
+        </a>
+
+    </main>
+
+    <script>
+        const video = document.getElementById("mySongVideo");
+        const message = document.getElementById("afterVideoMessage");
+
+        video.addEventListener("ended", function () {
+
+            message.classList.remove("hidden");
+
+            setTimeout(function () {
+                message.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }, 300);
+
+        });
+
+        // Floating hearts
+
+        const floatingHearts =
+            document.getElementById("floatingHearts");
+
+        function createHeart() {
+
+            const heart = document.createElement("span");
+
+            heart.classList.add("floating-heart");
+
+            const symbols = ["❤️", "💕", "💗", "💖", "💘"];
+
+            heart.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
+
+            heart.style.left = Math.random() * 100 + "%";
+
+            heart.style.fontSize =
+                (15 + Math.random() * 22) + "px";
+
+            heart.style.animationDuration =
+                (5 + Math.random() * 5) + "s";
+
+            floatingHearts.appendChild(heart);
+
+            setTimeout(function () {
+                heart.remove();
+            }, 10000);
+        }
+
+        setInterval(createHeart, 700);
+    </script>
+
+</body>
+</html>
